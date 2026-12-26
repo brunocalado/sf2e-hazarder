@@ -1,0 +1,79 @@
+<article class="sf2e-hazarder sf2e-toolkit sf-card hazarder-card hz-turn" data-token-uuid="{{tokenUuid}}">
+  <header class="sf-card-head">
+    <span class="sf-card-source">SF2e Hazarder</span>
+    {{#if roundLabel}}<span class="sf-card-kind">{{roundLabel}}</span>{{/if}}
+  </header>
+  <div class="sf-card-title hz-header" data-hz-action="toggle-collapse">
+    <div class="sf-card-icon"><i class="fa-solid fa-hourglass-half" inert></i></div>
+    <div><h4 class="hz-header-name">{{title}}</h4></div>
+    <button type="button" class="hz-icon-btn hz-header-btn hz-gm sf-btn is-quiet is-icon" data-hz-action="hazard-sheet" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.OpenSheet'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.OpenSheet'}}"><i class="fa-solid fa-circle-info"></i></button>
+    <button type="button" class="hz-icon-btn hz-header-btn sf-btn is-quiet is-icon" data-hz-action="tracker" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.ShowTracker'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.ShowTracker'}}"><i class="fa-solid fa-screwdriver-wrench"></i></button>
+    <i class="fa-solid fa-chevron-down hz-collapse-icon"></i>
+  </div>
+  <div class="sf-card-body hz-body">
+  {{#if traits.length}}
+    <div class="hz-traits">{{#each traits}}<span class="hz-trait sf-tag" data-trait="{{slug}}">{{#if rarity}}<span class="dot"></span>{{/if}}{{label}}</span>{{/each}}</div>
+  {{/if}}
+  {{#if total}}
+    <div class="hz-pool" data-remaining="{{remaining}}">
+      {{#each pips}}<span class="hz-action-pip action-glyph {{#if lost}}lost{{/if}}" {{#unless lost}}data-hz-action="spend" data-index="{{index}}"{{/unless}}>1</span>{{/each}}
+      <span class="hz-pool-note hz-used"></span>
+      {{#if disabledNote}}<span class="hz-pool-note">· {{disabledNote}}</span>{{/if}}
+    </div>
+  {{/if}}
+  {{#if heldOff}}<p class="hz-held"><i class="fa-solid fa-hourglass-half" inert></i> {{localize "SF2E_HAZARDER.Turn.HeldOff"}}{{#if heldOff.parts}} <strong>{{heldOff.parts}}</strong>{{/if}}</p>{{/if}}
+  {{#if infoHtml}}{{{infoHtml}}}{{/if}}
+  {{#unless routineEmpty}}<div class="hz-routine">{{{routineHtml}}}</div>{{/unless}}
+  {{#if saves.length}}
+    <div class="hz-saves">
+      {{#each saves}}<button type="button" class="hz-save sf-btn is-small" data-cost="1" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.SaveForTargets'}}" data-hz-action="save-targets" data-save-index="{{@index}}" data-token-uuid="{{../tokenUuid}}"><i class="fa-solid fa-crosshairs"></i> {{#if basic}}{{localize "SF2E_HAZARDER.Turn.Basic"}} {{/if}}{{label}} <span class="hz-dc">DC {{dc}}</span></button>{{/each}}
+    </div>
+  {{/if}}
+  {{#if outcomesHtml}}
+    <details class="hz-outcomes">
+      <summary>{{localize "SF2E_HAZARDER.Turn.Outcomes"}}</summary>
+      <div class="hz-routine">{{{outcomesHtml}}}</div>
+    </details>
+  {{/if}}
+  {{#each strikes}}
+    <div class="hz-strike">
+      <span class="hz-strike-name">
+        <i class="fa-solid fa-hand-fist"></i> {{name}}
+        <button type="button" class="hz-info-inline sf-btn is-quiet is-icon" data-hz-action="item-info" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.Details'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.Details'}}"><i class="fa-solid fa-circle-info"></i></button>
+      </span>
+      <div class="hz-strike-buttons">
+        {{#each variants}}<button type="button" class="hz-chip hz-attack sf-btn is-small" data-cost="{{../cost}}" data-hz-action="strike" data-item-id="{{../id}}" data-variant="{{index}}" data-token-uuid="{{../../tokenUuid}}">{{label}}</button>{{/each}}
+        {{#if hasDamage}}
+          <button type="button" class="hz-chip hz-damage sf-btn is-small" data-hz-action="strike-damage" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}">{{localize "SF2E_HAZARDER.Turn.Damage"}}</button>
+          <button type="button" class="hz-chip hz-damage sf-btn is-small" data-hz-action="strike-critical" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}">{{localize "SF2E_HAZARDER.Turn.Critical"}}</button>
+        {{/if}}
+      </div>
+    </div>
+  {{/each}}
+  <div class="hz-turnlog" hidden></div>
+  {{#each items}}
+    <details class="hz-action {{#if passive}}hz-passive{{/if}} {{#if reaction}}hz-reaction{{/if}}" {{#if open}}open{{/if}}>
+      <summary class="hz-action-head">
+        <span class="hz-action-name">{{#if cost}}<span class="action-glyph">{{cost}}</span>{{else if passive}}<i class="fa-solid fa-circle-info" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.Passive'}}"></i>{{else}}<i class="fa-solid fa-bolt"></i>{{/if}} {{name}}{{#if trigger}}<span class="hz-trigger">{{trigger}}</span>{{/if}}</span>
+        <span class="hz-action-tools">
+          <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-cost="{{actionCost}}" data-hz-action="item" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.PostAction'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.PostAction'}}"><i class="fa-solid fa-comment-dots"></i></button>
+          <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-hz-action="item-info" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.Details'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.Details'}}"><i class="fa-solid fa-info"></i></button>
+        </span>
+      </summary>
+      {{#if descriptionHtml}}<div class="hz-action-body">{{{descriptionHtml}}}</div>{{/if}}
+      {{#if saves.length}}
+        <div class="hz-saves">
+          {{#each saves}}<button type="button" class="hz-save sf-btn is-small" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.SaveForTargetsAction'}}" data-hz-action="save-targets" data-item-id="{{../id}}" data-save-index="{{index}}" data-token-uuid="{{../../tokenUuid}}"><i class="fa-solid fa-crosshairs"></i> {{#if basic}}{{localize "SF2E_HAZARDER.Turn.Basic"}} {{/if}}{{label}} <span class="hz-dc">DC {{dc}}</span></button>{{/each}}
+        </div>
+      {{/if}}
+    </details>
+  {{/each}}
+  {{#each endNotes}}
+    <div class="hz-endturn">
+      <span class="hz-endturn-label sf-label"><i class="fa-solid fa-flag-checkered"></i> {{localize "SF2E_HAZARDER.Turn.EndOfTurn"}}</span>
+      <span class="hz-endturn-text">{{text}}</span>
+      {{#each abilities}}<button type="button" class="hz-chip sf-btn is-small" data-hz-action="item" data-item-id="{{id}}" data-token-uuid="{{../../tokenUuid}}" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.PostAction'}}"><i class="fa-solid fa-comment-dots"></i> {{name}}</button>{{/each}}
+    </div>
+  {{/each}}
+  </div>
+</article>

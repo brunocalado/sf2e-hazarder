@@ -1,0 +1,279 @@
+{
+  "SF2E_HAZARDER": {
+    "Settings": {
+      "PublicFlavorCard": {
+        "Name": "Public hazard turn card",
+        "Hint": "Also post a short public card when a hazard takes its turn."
+      },
+      "SkipDisabledTurns": {
+        "Name": "Skip disabled hazards",
+        "Hint": "Automatically advance past a disabled hazard's turn."
+      },
+      "RemoveDisabled": {
+        "Name": "Remove disabled hazards from combat",
+        "Hint": "Remove a hazard's combatant once every component is disabled."
+      },
+      "Debug": {
+        "Name": "Debug logging",
+        "Hint": "Log Hazarder decisions (e.g. why an action was or was not counted) to the browser console."
+      },
+      "EnforceProficiency": {
+        "Name": "Enforce proficiency requirements",
+        "Hint": "Disable options marked e.g. \"(master)\" can only be attempted by characters with at least that rank in the skill. Under-ranked rolls are blocked from the tracker and not counted from chat."
+      },
+      "TriggerReaction": {
+        "Name": "Hazard's reaction when it enters an encounter",
+        "Hint": "A complex hazard uses its reaction when triggered, then rolls initiative. When a hazard starts or joins combat, Hazarder can post that reaction: ask the GM first, always post it, or leave it to the GM. It is offered once until the hazard is reset.",
+        "Ask": "Ask the GM",
+        "Always": "Always post it",
+        "Never": "Never"
+      },
+      "AskOnDamage": {
+        "Name": "Ask when damage may set a hazard off",
+        "Hint": "The first time an armed hazard takes damage and is not destroyed, ask the GM whether it goes off. It is asked once until the hazard is reset."
+      },
+      "EndOfTurnAbilities": {
+        "Name": "Use end-of-turn abilities automatically",
+        "Hint": "When a hazard's turn ends and its routine says it does something then (\"At the end of its turn, it takes its … reaction\"), post that ability to chat, with the abilities and the Strike it calls for. Skipped for an ability you already posted during the turn."
+      }
+    },
+    "Status": {
+      "armed": "Armed",
+      "triggered": "Triggered",
+      "active": "Active",
+      "disabled": "Disabled",
+      "reset": "Reset"
+    },
+    "Tracker": {
+      "Kind": "Tracker",
+      "UnknownHazard": "Hazard",
+      "Title": "{name}: Disable",
+      "NoDisables": "No disable options — edit the plan",
+      "Counteract": "Counteract with {spell} (rank {rank})",
+      "Undo": "Undo last",
+      "NothingToUndo": "There is nothing to undo on {name}.",
+      "HeldOff": "Held off for one round",
+      "Reset": "Reset hazard",
+      "ResetConfirm": "All progress on {name} will be cleared.",
+      "EditPlan": "Edit plan",
+      "DC": "DC {dc}",
+      "NoActor": "Select your token first.",
+      "NoStatistic": "{actor} has no {skill} statistic.",
+      "PostCheck": "Post this check to chat",
+      "AnyCombination": "{have} / {need} successes, any combination",
+      "RankTooLow": "{actor} needs {rank} proficiency in {skill}.",
+      "RankTooLowRolled": "{actor} needs {rank} proficiency in {skill}; the check does not count.",
+      "GroupTotal": "{have} / {need} successes between {skills}",
+      "MarkDestroyed": "Mark as destroyed or disabled",
+      "Restore": "Restore (not disabled)",
+      "SoFar": "{have} successes so far, any combination",
+      "SoFarOne": "1 success so far, any combination",
+      "GroupSoFar": "{have} successes so far between {skills}",
+      "GroupSoFarOne": "1 success so far between {skills}"
+    },
+    "Turn": {
+      "Title": "{name}'s turn",
+      "Actions": "Actions: {remaining} / {total}",
+      "DisabledNote": "{count} disabled",
+      "HeldOff": "Held off until the end of this turn. Check the disable text for what that stops.",
+      "FlavorText": "The hazard acts.",
+      "Damage": "Damage",
+      "Critical": "Critical",
+      "Details": "Show details",
+      "Round": "Round {round}",
+      "Outcomes": "Outcomes",
+      "Basic": "Basic",
+      "SaveForTargets": "Post this save for your targets",
+      "PostAction": "Post to chat",
+      "SaveForTargetsAction": "Post this save for your targets",
+      "ShowTracker": "Show disable tracker",
+      "OpenSheet": "Open hazard sheet",
+      "ActionsLeft": "{left} / {total} actions left",
+      "Passive": "Passive ability (costs no actions)",
+      "EndOfTurn": "End of turn",
+      "EndOfTurnHidden": "{name} is hidden, so what it does at the end of its turn was not posted. Its turn card has the buttons.",
+      "RollDamage": "Roll damage",
+      "RollCritical": "Roll critical damage",
+      "DamageRolled": "Damage rolled",
+      "Then": "Then:",
+      "AimTitle": "{strike}: target",
+      "AlreadyAttacked": "attacked this turn",
+      "Outcome": {
+        "Attack": {
+          "criticalSuccess": "Critical hit",
+          "success": "Hit",
+          "failure": "Miss",
+          "criticalFailure": "Critical miss"
+        },
+        "Save": {
+          "criticalSuccess": "Critical success",
+          "success": "Success",
+          "failure": "Failure",
+          "criticalFailure": "Critical failure"
+        }
+      }
+    },
+    "Plan": {
+      "Title": "Hazard plan: {name}",
+      "HeaderButton": "Hazard Plan",
+      "Review": "{name} has no confirmed plan. Hazarder runs it from a draft until you review it.",
+      "Save": "Save plan",
+      "ReviewNow": "Review plan",
+      "ActionsPerTurn": "Actions per turn",
+      "Component": "Component",
+      "Count": "Count",
+      "ActionsEach": "Actions lost per disabled instance",
+      "ActionsPerSuccess": "Actions lost per success",
+      "ActionsPerSuccessHint": "Every success earned toward disabling the hazard takes this many of its actions. A critical success counts as two.",
+      "Skill": "Skill",
+      "SkillPlaceholder": "skill…",
+      "SkillRequired": "Choose a skill for every disable option, or remove the option.",
+      "DC": "DC",
+      "Label": "Label",
+      "SuccessesNeeded": "Successes needed",
+      "SharedSuccesses": "Successes in any combination",
+      "SharedSuccessesHint": "Blank = each option counts on its own. A number makes every option add to one shared total, and the per-option counts are ignored.",
+      "AddComponent": "Add component",
+      "AddDisable": "Add disable option",
+      "Warnings": "Parser warnings",
+      "Reaction": "Reaction",
+      "RoutineItems": "Shown on the turn card",
+      "RemoveComponent": "Remove component",
+      "RemoveDisable": "Remove disable option",
+      "Counteract": "Counteract",
+      "CounteractSpell": "Spell (blank = none)",
+      "CounteractRank": "Rank",
+      "OpenSheet": "Open hazard sheet",
+      "MinRank": "Min. rank",
+      "Group": "Success group",
+      "GroupHint": "Success group: options with the same letter earn their successes together (e.g. three successes between Nature and Occultism). Blank = the option counts on its own.",
+      "Effect": "On a success",
+      "EffectDisables": "Disables it",
+      "EffectHint": "What a success on this option does. Successes that last one round are cleared when the hazard's turn ends.",
+      "Kind": {
+        "passive": "passive",
+        "reaction": "reaction"
+      }
+    },
+    "Effect": {
+      "within-round": "Disables it, if done in one round",
+      "one-round": "Holds it off for one round",
+      "one-target": "Ends it for one creature or vehicle",
+      "other": "Does something else"
+    },
+    "Warnings": {
+      "actions-per-turn-missing": "Could not find \"(N actions)\" in the routine.",
+      "no-disables": "No inline checks found in the disable text.",
+      "successes-heuristic": "Successes needed guessed from wording — please verify.",
+      "shared-successes": "Some disable options share one success total (see \"any combination\" and the group letters) — please verify.",
+      "component-count-unknown": "Found a named component but not how many — set the count.",
+      "success-per-station": "This haunt needs one success per battle station on board the starship. The six the text names are assumed — set the number under \"Successes in any combination\".",
+      "more-skills": "The text allows other skills (such as any Science Lore, or ones earned during play) — add the ones your party can use.",
+      "one-creature": "Some of these checks may only protect or free the creature that makes them, not end the hazard. For those, set \"On a success\" to \"Ends it for one creature or vehicle\".",
+      "parse-error": "The parser failed; fill the plan in by hand."
+    },
+    "Match": {
+      "ApplyTo": "Apply to hazard…",
+      "Applied": "Applied to {name}",
+      "Refused": "{actor}'s roll is not the check {hazard} asks for, so it was not counted.",
+      "Missing": "{actor} rolled a check for a hazard that is no longer there, so it was not counted.",
+      "AlreadyDisabled": "{actor}'s check was not counted: that part of {hazard} is already disabled."
+    },
+    "Triggered": {
+      "Title": "{name} triggered!",
+      "Body": "A critical failure triggered the hazard. Post its reaction to the chat?",
+      "Again": "Its reaction was already posted since the last reset.",
+      "Fire": "Post reaction",
+      "NoReaction": "A critical failure triggered the hazard. It has no reaction to post."
+    },
+    "Anyway": {
+      "Title": "{name}: post the reaction?",
+      "StaleBody": "{name} is no longer triggered: that roll was changed, or the hazard was disabled. Post its reaction anyway?",
+      "DisabledBody": "{name} is disabled. Post its reaction anyway?",
+      "AgainBody": "{name} already went off and has not been reset since. Post its reaction again?",
+      "Post": "Post anyway"
+    },
+    "Disabled": "{name} is disabled.",
+    "Errors": {
+      "NotActiveGM": "Only the active GM can change hazard state.",
+      "TokenGone": "This hazard's token is no longer on its scene.",
+      "UpstreamActive": "PF2e Hazarder is active together with SF2e Hazarder. Both would track the same hazards and count every roll, so turn PF2e Hazarder off."
+    },
+    "Rank": {
+      "untrained": "Any",
+      "trained": "Trained",
+      "expert": "Expert",
+      "master": "Master",
+      "legendary": "Legendary"
+    },
+    "Trigger": {
+      "Title": "{name} is triggered",
+      "Body": "{name} enters the encounter. Post <strong>{reaction}</strong>, which starts it, to the chat?",
+      "Strikes": "{reaction}: Strikes",
+      "StrikeTitle": "{reaction}: {strike} Strike",
+      "StrikeBody": "Who does the {strike} Strike target?",
+      "StrikeChoice": "Strike",
+      "Target": "Target",
+      "RollStrike": "Roll Strike",
+      "LaterStrike": "Later"
+    },
+    "Info": {
+      "AC": "AC",
+      "Save": {
+        "fortitude": "Fort",
+        "reflex": "Ref",
+        "will": "Will"
+      },
+      "Hardness": "Hardness",
+      "HP": "HP",
+      "BT": "BT",
+      "Immunities": "Immunities",
+      "Weaknesses": "Weaknesses",
+      "Resistances": "Resistances",
+      "Stealth": "Stealth",
+      "Description": "Description",
+      "Disable": "Disable",
+      "Reset": "Reset",
+      "Details": "Details",
+      "Level": "Hazard {level}",
+      "HpNotes": "HP notes",
+      "Stats": "Stats"
+    },
+    "Hud": {
+      "Trigger": "Trigger hazard: post what starts it",
+      "Tracker": "Post the disable tracker to chat",
+      "NoReaction": "{name} has nothing to post when triggered."
+    },
+    "Hit": {
+      "Title": "{name} took damage",
+      "Body": "Damage usually sets off a hazard that is still armed. Does {name} go off?",
+      "Broken": "That hit broke it, which may be enough to stop it.",
+      "BrokenPart": "That hit broke one part. The rest of the hazard may still go off.",
+      "DestroyedPart": "That hit destroyed one part. The rest of the hazard may still go off.",
+      "Reaction": "<strong>{reaction}</strong>. Trigger: {trigger}",
+      "ReactionOnly": "<strong>{reaction}</strong>.",
+      "Which": "Reaction",
+      "NoReaction": "It has no reaction to post, so run what happens from its text.",
+      "Initiative": "This hazard is complex: when it goes off, add it to the encounter and roll its initiative.",
+      "Hidden": "The hazard is hidden. Posting its reaction shows the players that it is there.",
+      "Yes": "Set it off",
+      "No": "Leave it armed"
+    },
+    "Hp": {
+      "BrokenTitle": "{name} is broken",
+      "BrokenBody": "{name} is at {hp} HP, at or below its Broken Threshold of {threshold}.",
+      "DestroyedTitle": "{name} is destroyed",
+      "DestroyedBody": "{name} has been reduced to 0 HP.",
+      "Disable": "Mark disabled",
+      "Leave": "Leave it",
+      "Which": "What does this disable?",
+      "Whole": "The whole hazard",
+      "PartNote": "These hit points are for one part. They go back to full for the next one."
+    },
+    "Dialog": {
+      "Close": "Close",
+      "NotNow": "Not now",
+      "Keep": "Keep progress"
+    }
+  }
+}

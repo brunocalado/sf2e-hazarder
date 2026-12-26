@@ -1,0 +1,885 @@
+/*!
+ * SF2e Hazarder
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+/*
+ * SF2e Hazarder styles: what only Hazarder has inside the shared SF2e card, window and dialogs.
+ *
+ * - The tracker, turn and Strike cards keep their own templates. The shared card template holds a
+ *   title, a state, rows, a sentence and actions; these cards are control surfaces, with parts,
+ *   a check button per disable option, action glyphs and tools only the GM sees. They take the
+ *   shared card's shell and its parts, in its order, and only the body is laid out here.
+ * - A status or an outcome is a chip, not a colour. Told by hue alone, five statuses look alike to
+ *   some readers and in greyscale; the chip's icon, label and pattern say it first. The accent is
+ *   left for the current state only.
+ * - Dark only. A card paints its own dark surface whatever the chat theme is, so one set of
+ *   colours is tuned for contrast instead of one that has to read on light paper as well.
+ * - What Hazarder adds to a system message, the combat tracker or the Token HUD follows that
+ *   interface's own look and takes nothing from here but its spacing.
+ */
+
+/* ---------- Chat card body ---------- */
+
+/* The system never breaks a document link. Without this a long one widens the whole column, and the
+   card cuts off every control at its right edge. */
+.hazarder-card.sf-card .sf-card-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hazarder-card.sf-card .hz-counteract .content-link {
+  white-space: normal;
+  word-break: normal;
+}
+
+/* The sheet button is the title row's third column; a player's card has none and no gap for it. */
+.hazarder-card.sf-card .hz-header {
+  grid-auto-flow: column;
+}
+
+/* Action pool: the system's action font (.action-glyph), one "1" glyph per action. */
+.hazarder-card.sf-card .hz-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hazarder-card.sf-card .hz-action-pip {
+  color: var(--text-1);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.hazarder-card.sf-card .hz-action-pip:is(.lost, .used) {
+  color: var(--text-3);
+  opacity: 0.65; /* the faintest that keeps 4.5:1 on the card */
+}
+
+/* Components and instances */
+.hazarder-card.sf-card .hz-component,
+.hazarder-card.sf-card .hz-instance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hazarder-card.sf-card .hz-component + .hz-component {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-divider);
+}
+
+.hazarder-card.sf-card .hz-component-name {
+  margin: 0;
+  border: none;
+}
+
+.hazarder-card.sf-card .hz-instance-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.hazarder-card.sf-card .hz-instance.disabled .hz-instance-label {
+  color: var(--text-3);
+}
+
+.hazarder-card.sf-card .hz-shared,
+.hazarder-card.sf-card .hz-effect {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.hazarder-card.sf-card .hz-shared {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+/* A disable option: the check, its GM tool and the successes earned on it. The check is never
+   narrower than its longest word: when that leaves no room, the pips go to a second line. */
+.hazarder-card.sf-card .hz-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Options that earn successes together sit under their group's total */
+.hazarder-card.sf-card .hz-option.hz-grouped {
+  margin-left: var(--space-2);
+}
+
+/* Skill and DC share the first line; what else the option says has the width under them. */
+.hazarder-card.sf-card .hz-roll {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: auto minmax(min-content, 1fr) auto;
+  gap: 2px var(--space-2);
+  align-items: baseline;
+  min-width: min-content;
+  height: auto;
+  min-height: 32px;
+  padding: 7px 10px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+}
+
+.hazarder-card.sf-card .hz-roll-text {
+  display: contents;
+}
+
+.hazarder-card.sf-card .hz-skill {
+  grid-column: 2;
+  font-weight: 600;
+  /* Chat messages break words anywhere; a skill name stays whole and the row wraps instead. */
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.hazarder-card.sf-card .hz-extra,
+.hazarder-card.sf-card .hz-effect,
+.hazarder-card.sf-card .hz-rank {
+  grid-column: 2 / -1;
+}
+
+.hazarder-card.sf-card .hz-extra,
+.hazarder-card.sf-card .hz-rank,
+.hazarder-card.sf-card .hz-dc {
+  color: var(--text-2);
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+
+.hazarder-card.sf-card .hz-extra {
+  overflow-wrap: anywhere;
+}
+
+.hazarder-card.sf-card .hz-rank {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hazarder-card.sf-card .hz-dc {
+  grid-row: 1;
+  grid-column: 3;
+  white-space: nowrap;
+}
+
+/* An option of a part that is disabled: finished, no longer a button */
+.hazarder-card.sf-card .hz-roll-done,
+.hazarder-card.sf-card .hz-roll-done :is(.hz-skill, .hz-dc) {
+  color: var(--text-3);
+}
+
+.hazarder-card.sf-card .hz-roll-done {
+  min-height: 0;
+  padding-block: var(--space-1);
+}
+
+.hazarder-card.sf-card .hz-roll-done > i {
+  font-size: 12px;
+}
+
+.hazarder-card.sf-card .hz-pips {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* Players are not told how many successes are open: a row with none earned has no pips to space. */
+.hazarder-card.sf-card .hz-pips:not(:has(.hz-pip)) {
+  display: none;
+}
+
+/* The shared pip's "off" look, by the class the player's view is stripped by */
+.hazarder-card.sf-card .hz-pip:not(.filled) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--fill-planned);
+}
+
+.hazarder-card.sf-card .hz-pip[data-hz-action] {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The pip is small for a click: half the gap on each side, and more above and below, count as it. */
+.hazarder-card.sf-card .hz-pip[data-hz-action]::after {
+  position: absolute;
+  inset: -8px -1.5px;
+  content: '';
+}
+
+.hazarder-card.sf-card :is(.hz-shared, .hz-effect, .hz-counteract, .hz-held) > i {
+  flex: 0 0 auto;
+  color: var(--text-2);
+}
+
+/* GM reference panel: what the hazard sheet is otherwise opened for. A stat strip, then
+   immunities and the like, then the sheet's prose behind a fold. */
+.hazarder-card.sf-card .hz-sheet {
+  background: var(--bg-callout);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.hazarder-card.sf-card .hz-sheet-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hazarder-card.sf-card .hz-sheet-head::-webkit-details-marker {
+  display: none;
+}
+
+.hazarder-card.sf-card .hz-sheet-head::before {
+  content: '▸';
+}
+
+.hazarder-card.sf-card .hz-sheet[open] > .hz-sheet-head::before {
+  content: '▾';
+}
+
+/* Folded, the head still gives AC and hit points */
+.hazarder-card.sf-card .hz-sheet-brief {
+  margin-left: auto;
+  color: var(--text-1);
+  font-family: var(--font-data);
+}
+
+.hazarder-card.sf-card .hz-sheet[open] .hz-sheet-brief {
+  display: none;
+}
+
+.hazarder-card.sf-card .hz-sheet-body > * {
+  padding: var(--space-2) 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hazarder-card.sf-card .hz-defenses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-1);
+}
+
+.hazarder-card.sf-card .hz-def {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.hazarder-card.sf-card :is(.hz-sheet-head > span:first-child, .hz-def-label, .hz-iwr-label) {
+  color: var(--text-2);
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hazarder-card.sf-card .hz-def-value {
+  color: var(--text-1);
+  font-family: var(--font-data);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hazarder-card.sf-card .hz-iwr-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hazarder-card.sf-card .hz-iwr-value,
+.hazarder-card.sf-card .hz-detail {
+  color: var(--text-1);
+}
+
+.hazarder-card.sf-card .hz-iwr {
+  display: grid;
+}
+
+.hazarder-card.sf-card .hz-details > summary {
+  cursor: pointer;
+}
+
+.hazarder-card.sf-card .hz-details :is(.hz-meta, .hz-detail) {
+  margin-top: var(--space-2);
+}
+
+.hazarder-card.sf-card .hz-details .hz-detail p {
+  display: inline;
+  font-size: inherit;
+}
+
+/* The GM's tools keep their size at the end of the row. */
+.hazarder-card.sf-card .sf-card-actions {
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.hazarder-card.sf-card .sf-card-actions .sf-btn {
+  flex: 0 0 auto;
+}
+
+.hazarder-card:not(.sf-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--font-size-13, 13px);
+  line-height: 1.35;
+}
+
+/* Core makes anything with the class "disabled" ignore the pointer, which here is the part's
+   Restore button. */
+.hz-tracker .hz-instance.disabled {
+  pointer-events: auto;
+}
+
+/* A tracker posted before it was the shared card keeps its markup until its next change. It is left
+   to the system's own colours, with only the layout that keeps its pips and tools usable. */
+.hz-tracker:not(.sf-card)
+  :is(.hz-header, .hz-instance-label, .hz-option, .hz-pips, .hz-sheet-head, .hz-defenses, footer) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.hz-tracker:not(.sf-card) .hz-roll {
+  flex: 1 1 0;
+  min-width: min-content;
+  height: auto;
+  text-align: left;
+  white-space: normal;
+}
+
+.hz-tracker:not(.sf-card) .hz-icon-btn {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.hz-tracker:not(.sf-card) .hz-pip {
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+}
+
+.hz-tracker:not(.sf-card) .hz-pip.filled {
+  background: currentColor;
+}
+
+.hz-tracker:not(.sf-card) .hz-pip[data-hz-action] {
+  cursor: pointer;
+}
+
+.hz-tracker:not(.sf-card) :is(.hz-def, .hz-iwr) {
+  display: grid;
+}
+
+/* ---------- Turn and Strike cards ---------- */
+
+/* The title row also holds the two tools and the chevron, so its gaps are smaller. */
+.hz-turn.sf-card .hz-header {
+  column-gap: var(--space-1);
+}
+
+.hz-turn.sf-card .sf-card-icon {
+  margin-right: 6px;
+}
+
+.hz-turn .hz-header[data-hz-action='toggle-collapse'] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.hz-turn .hz-collapse-icon {
+  color: var(--text-2);
+  font-size: 12px;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.hz-turn.hz-collapsed .hz-collapse-icon {
+  transform: rotate(-90deg);
+}
+
+.hz-turn.hz-collapsed .hz-body {
+  display: none;
+}
+
+/* Folded, the title row is the card's last part and closes it. */
+.hz-turn.sf-card.hz-collapsed .hz-header {
+  padding-bottom: var(--space-3);
+}
+
+.hz-turn.sf-card .hz-pool {
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.hz-turn.sf-card .hz-action-pip[data-hz-action] {
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.hz-turn.sf-card .hz-action-pip[data-hz-action]:hover {
+  transform: translateY(-1px);
+}
+
+.hz-turn.sf-card .hz-pool-note {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.hz-turn.sf-card :is(.hz-traits, .hz-saves, .hz-strike-buttons) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.hz-turn.sf-card .hz-trait[data-trait='uncommon'] {
+  --sf-dot: var(--rarity-uncommon);
+}
+
+.hz-turn.sf-card .hz-trait[data-trait='rare'] {
+  --sf-dot: var(--rarity-rare);
+}
+
+.hz-turn.sf-card .hz-trait[data-trait='unique'] {
+  --sf-dot: var(--rarity-unique);
+}
+
+/* An ability's name can be longer than the card is wide: the button grows instead. */
+.hz-turn.sf-card :is(.hz-chip, .hz-save) {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding-block: 5px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.hz-turn.sf-card .hz-save {
+  flex: 1 1 auto;
+}
+
+/* The hazard's own text: the routine, its outcomes and each ability */
+.hz-turn.sf-card :is(.hz-routine, .hz-action-body) {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-2);
+}
+
+.hz-turn.sf-card :is(.hz-routine, .hz-action-body) p {
+  color: inherit;
+}
+
+.hz-turn.sf-card :is(.hz-routine, .hz-action-body) strong {
+  color: var(--text-1);
+}
+
+/* The boxes of the body: a Strike, an ability, a roll of this turn, what ends the turn */
+.hz-turn.sf-card :is(.hz-outcomes, .hz-strike, .hz-action, .hz-log-row, .hz-endturn) {
+  background: var(--bg-callout);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.hz-turn.sf-card :is(.hz-strike, .hz-endturn) {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) 10px;
+}
+
+.hz-turn.sf-card .hz-outcomes > summary {
+  padding: var(--space-2) 10px;
+  color: var(--text-1);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hz-turn.sf-card .hz-outcomes > .hz-routine {
+  padding: var(--space-2) 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hz-turn.sf-card .hz-strike-name {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.hz-turn.sf-card .hz-info-inline {
+  margin: -4px -6px -4px auto;
+}
+
+.hz-turn.sf-card
+  :is(.hz-strike-name, .hz-action-name, .hz-log-what, .hz-log-done, .hz-endturn-label)
+  > i,
+.hz-turn.sf-card .hz-log-done {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.hz-turn.sf-card .hz-action-head {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-1) var(--space-1) var(--space-1) 10px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.hz-turn.sf-card .hz-action-head::-webkit-details-marker {
+  display: none;
+}
+
+.hz-turn.sf-card .hz-action-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* Passive abilities and reactions are there for reference: they cost no action. */
+.hz-turn.sf-card :is(.hz-passive, .hz-reaction) .hz-action-name {
+  font-weight: 500;
+}
+
+/* A reaction's trigger, under its name */
+.hz-turn.sf-card .hz-trigger {
+  display: block;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.hz-turn.sf-card .hz-action-tools {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.hz-turn.sf-card .hz-action-body {
+  padding: var(--space-2) 10px;
+  border-top: 1px solid var(--border);
+}
+
+.hz-turn.sf-card .hz-action > .hz-saves {
+  padding: 0 10px var(--space-2);
+}
+
+/* What the hazard has rolled this turn, and what each roll is owed next */
+.hz-turn.sf-card .hz-turnlog {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.hz-turn .hz-turnlog[hidden] {
+  display: none;
+}
+
+.hz-turn.sf-card .hz-log-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-2) 10px;
+  font-size: 13px;
+}
+
+/* A line of its own: names differ in length, and the chips under them stay in one column. */
+.hz-turn.sf-card .hz-log-what {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.hz-turn.sf-card .hz-log-what strong {
+  color: var(--text-1);
+}
+
+.hz-turn.sf-card .hz-log-done {
+  margin-right: var(--space-1);
+}
+
+/* A hit still owed its damage: the one thing left to do on that row */
+.hz-turn.sf-card .hz-log-row.hz-log-owed {
+  border-color: color-mix(in srgb, var(--pending) 50%, var(--border));
+}
+
+.hz-turn.sf-card .hz-owed > i {
+  color: var(--pending);
+}
+
+.hz-turn.sf-card .hz-log-follow {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.hz-turn.sf-card .hz-endturn-text {
+  color: var(--text-1);
+}
+
+.hz-turn.sf-card .hz-endturn > .hz-chip {
+  justify-self: start;
+}
+
+/* A card posted before it was the shared card is never written again. It is left to the system's
+   own colours, with only the layout that keeps it readable and its controls in reach. */
+.hz-turn:not(.sf-card)
+  :is(
+    .hz-header,
+    .hz-traits,
+    .hz-pool,
+    .hz-saves,
+    .hz-strike-name,
+    .hz-strike-buttons,
+    .hz-action-head,
+    .hz-action-tools,
+    .hz-log-row,
+    .hz-sheet-head,
+    .hz-defenses
+  ) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.hz-turn:not(.sf-card) :is(.hz-header-name, .hz-action-name, .hz-log-what) {
+  flex: 1 1 0;
+}
+
+.hz-turn:not(.sf-card) button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.hz-turn:not(.sf-card) .hz-action-pip {
+  font-size: 16px;
+}
+
+.hz-turn:not(.sf-card) .hz-action-pip:is(.lost, .used) {
+  opacity: 0.4;
+}
+
+.hz-turn:not(.sf-card) .hz-action-pip[data-hz-action] {
+  cursor: pointer;
+}
+
+.hz-turn:not(.sf-card) :is(.hz-trigger, .hz-def, .hz-iwr) {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-turn :is(.hz-collapse-icon, .hz-action-pip) {
+    transition: none;
+  }
+
+  .hz-turn.sf-card .hz-action-pip[data-hz-action]:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Added to the system's own messages ---------- */
+
+.hz-apply,
+.hz-picker {
+  margin-top: 6px;
+}
+
+.hz-picker {
+  display: grid;
+  gap: 4px;
+}
+
+.hz-picker p {
+  margin: 0;
+}
+
+/* ---------- Plan panel ---------- */
+
+.hazarder-plan .hazarder-plan-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 75vh;
+}
+
+.hazarder-plan .hz-panel-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Out to the window's edges, so the scrollbar sits there; the room at the top is for a field's
+     focus ring, which the scroll area would cut. */
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4)) 0;
+  padding: var(--space-1) var(--space-4) var(--space-4);
+  overflow-y: auto;
+}
+
+/* The list scrolls instead of squeezing its parts: a shared button has no minimum height. */
+.hazarder-plan .hz-panel-scroll > * {
+  flex: 0 0 auto;
+}
+
+.hazarder-plan .hz-banner {
+  flex: 0 0 auto;
+  margin-bottom: var(--space-3);
+}
+
+.hazarder-plan .hz-banner ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+
+.hazarder-plan .hz-general {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.hazarder-plan .hz-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.hazarder-plan .hz-block-title {
+  margin: 0;
+  border: none;
+}
+
+.hazarder-plan .hz-component-head {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.hazarder-plan .hz-component-name {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.hazarder-plan .hz-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.hazarder-plan .hz-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.hazarder-plan .hz-grid-head,
+.hazarder-plan .hz-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 44px minmax(0, 1.1fr) 104px 38px 46px minmax(0, 1fr) 32px;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.hazarder-plan .hz-grid-head {
+  margin-bottom: 2px;
+}
+
+.hazarder-plan .hz-grid-row > input[type='hidden'] {
+  display: none;
+}
+
+/* Eight cells share the row: each field fills its column, with less padding than the shared one. */
+.hazarder-plan .hz-grid-row .sf-input,
+.hazarder-plan .hz-counteract-row .sf-input {
+  width: 100%;
+}
+
+.hazarder-plan .hz-grid-row .sf-input,
+.hazarder-plan .hz-grid-row .sf-select select {
+  padding-left: var(--space-2);
+}
+
+.hazarder-plan .hz-grid-row .sf-input {
+  padding-right: var(--space-2);
+}
+
+.hazarder-plan .hz-grid-row .sf-select select {
+  padding-right: 20px;
+}
+
+.hazarder-plan .hz-grid-row .sf-select > i {
+  right: 7px;
+}
+
+.hazarder-plan .hz-counteract-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 64px 64px;
+  gap: var(--space-2);
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-divider);
+}
+
+.hazarder-plan .hz-add {
+  align-self: flex-start;
+}
+
+/* ---------- Added to the combat tracker ---------- */
+
+/* Remaining hazard actions in the combat tracker and its pop-out: own line under the name */
+.hz-ct-pool {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 5px 0 2px 2px;
+  width: 100%;
+}
+
+.hz-ct-pool .hz-ct-pip {
+  flex: 0 0 auto;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.hz-ct-pool .hz-ct-pip.used {
+  opacity: 0.35;
+}
+
+/* Rows carrying hazard action glyphs grow so the glyphs clear the active-turn border. */
+li.combatant:has(.hz-ct-pool) {
+  height: auto;
+  min-height: fit-content;
+  padding-top: 4px;
+  padding-bottom: 6px;
+}
+
+.hz-ct-pool .hz-ct-pip.clickable {
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.hz-ct-pool .hz-ct-pip.clickable:hover {
+  transform: scale(1.25);
+}

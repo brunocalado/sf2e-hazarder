@@ -1,0 +1,79 @@
+<article class="sf2e-hazarder sf2e-toolkit sf-card hazarder-card hz-tracker hz-status-{{status}}" data-token-uuid="{{tokenUuid}}">
+  <header class="sf-card-head">
+    <span class="sf-card-source">SF2e Hazarder</span>
+    <span class="sf-card-kind">{{localize "SF2E_HAZARDER.Tracker.Kind"}}</span>
+  </header>
+  <div class="sf-card-title hz-header">
+    <div class="sf-card-icon"><i class="fa-solid fa-triangle-exclamation" inert></i></div>
+    <div><h4 class="hz-header-name">{{name}}</h4></div>
+    {{#if isGM}}<button type="button" class="hz-icon-btn hz-header-btn hz-gm sf-btn is-quiet is-icon" data-hz-action="hazard-sheet" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.OpenSheet'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.OpenSheet'}}"><i class="fa-solid fa-circle-info" inert></i></button>{{/if}}
+  </div>
+  <div class="sf-card-body">
+    <div><span class="sf-state hz-badge {{statusChip.classes}}"><i class="{{statusChip.icon}}" inert></i>{{statusLabel}}</span></div>
+    {{#if actions}}
+      <div class="hz-pool" data-tooltip="{{actions.remaining}} / {{actions.total}}">
+        {{#each actions.pips}}<span class="hz-action-pip action-glyph {{#if spent}}lost{{/if}}">1</span>{{/each}}
+      </div>
+    {{/if}}
+    {{#if empty}}<p class="hz-empty">{{localize "SF2E_HAZARDER.Tracker.NoDisables"}}</p>{{/if}}
+    {{#each components}}
+      <section class="hz-component">
+        {{#if showHeading}}<h4 class="hz-component-name sf-label">{{name}}</h4>{{/if}}
+        {{#each instances}}
+          <div class="hz-instance {{#if disabled}}disabled{{/if}}" data-instance-key="{{key}}">
+            {{#if hasRow}}
+            <div class="hz-instance-label {{#if gmOnlyRow}}hz-gm-row{{/if}}">
+              <span class="hz-instance-name">
+                {{#if disabled}}<i class="fa-solid fa-check"></i>{{/if}}
+                {{#if showLabel}}{{label}}{{else if disabled}}{{localize "SF2E_HAZARDER.Status.disabled"}}{{/if}}
+              </span>
+              {{#if showToggle}}{{#if ../../isGM}}<span class="hz-gm hz-part-tools"><button type="button" class="hz-icon-btn hz-destroy sf-btn is-quiet is-icon" data-hz-action="toggle-disabled" data-instance-key="{{key}}" data-tooltip="{{#if disabled}}{{localize 'SF2E_HAZARDER.Tracker.Restore'}}{{else}}{{localize 'SF2E_HAZARDER.Tracker.MarkDestroyed'}}{{/if}}" aria-label="{{#if disabled}}{{localize 'SF2E_HAZARDER.Tracker.Restore'}}{{else}}{{localize 'SF2E_HAZARDER.Tracker.MarkDestroyed'}}{{/if}}"><i class="fa-solid {{#if disabled}}fa-wrench{{else}}fa-hammer{{/if}}"></i></button></span>{{/if}}{{/if}}
+            </div>
+            {{/if}}
+            {{#if heldOff}}<p class="hz-held"><i class="fa-solid fa-hourglass-half" inert></i> {{localize "SF2E_HAZARDER.Tracker.HeldOff"}}</p>{{/if}}
+            {{#if shared}}<div class="hz-shared" data-tooltip="{{shared.have}} / {{shared.need}}" data-player-text="{{shared.playerText}}"><i class="fa-solid fa-shuffle"></i> {{shared.text}}</div>{{/if}}
+            {{#each options}}
+              {{#if groupHead}}<div class="hz-shared hz-group-head" data-tooltip="{{groupHead.have}} / {{groupHead.need}}" data-player-text="{{groupHead.playerText}}"><i class="fa-solid fa-shuffle"></i> {{groupHead.text}}</div>{{/if}}
+              <div class="hz-option {{#if grouped}}hz-grouped{{/if}}">
+                {{#unless ../disabled}}
+                  <button type="button" class="hz-roll sf-btn" data-hz-action="disable" data-instance-key="{{../key}}" data-disable-id="{{disableId}}">
+                    <i class="fa-solid fa-dice-d20"></i>
+                    <span class="hz-roll-text">
+                      <span class="hz-skill">{{skillLabel}}</span>
+                      {{#if extraLabel}}<span class="hz-extra">{{extraLabel}}</span>{{/if}}
+                      {{#if effectText}}{{#if ../../../isGM}}<span class="hz-gm hz-effect"><i class="fa-solid fa-hourglass-half"></i> {{effectText}}</span>{{/if}}{{/if}}
+                    </span>
+                    {{#if rankText}}<span class="hz-rank">{{rankText}}</span>{{/if}}
+                    {{#if dcText}}<span class="hz-dc">{{dcText}}</span>{{/if}}
+                  </button>
+                {{else}}
+                  <span class="hz-roll hz-roll-done">
+                    <i class="fa-solid fa-check" inert></i>
+                    <span class="hz-skill">{{skillLabel}}</span>
+                    {{#if dcText}}<span class="hz-dc">{{dcText}}</span>{{/if}}
+                  </span>
+                {{/unless}}
+                {{#unless ../disabled}}{{#if ../../../isGM}}<button type="button" class="hz-icon-btn hz-gm hz-post sf-btn is-quiet is-icon" data-hz-action="post-check" data-instance-key="{{../key}}" data-disable-id="{{disableId}}" data-tooltip="{{localize 'SF2E_HAZARDER.Tracker.PostCheck'}}" aria-label="{{localize 'SF2E_HAZARDER.Tracker.PostCheck'}}"><i class="fa-solid fa-comment-dots"></i></button>{{/if}}{{/unless}}
+                <span class="hz-pips sf-pips" data-tooltip="{{progressText}}">
+                  {{#each pips}}<span class="hz-pip {{#if filled}}filled{{/if}}" data-hz-action="pip" data-instance-key="{{../../key}}" data-disable-id="{{../disableId}}"></span>{{/each}}
+                </span>
+              </div>
+            {{/each}}
+          </div>
+        {{/each}}
+        {{#each counteracts}}
+          <p class="hz-counteract"><i class="fa-solid fa-wand-sparkles"></i> {{#if uuid}}@UUID[{{uuid}}]{ {{text}} }{{else}}{{text}}{{/if}} <span class="hz-dc">{{dcText}}</span></p>
+        {{/each}}
+      </section>
+    {{/each}}
+    {{#if infoHtml}}{{{infoHtml}}}{{/if}}
+  </div>
+  {{#if isGM}}
+    <footer class="sf-card-actions hz-gm">
+      {{#if solo}}<button type="button" class="hz-icon-btn hz-destroy sf-btn is-quiet is-icon" data-hz-action="toggle-disabled" data-instance-key="{{solo.key}}" data-tooltip="{{#if solo.disabled}}{{localize 'SF2E_HAZARDER.Tracker.Restore'}}{{else}}{{localize 'SF2E_HAZARDER.Tracker.MarkDestroyed'}}{{/if}}" aria-label="{{#if solo.disabled}}{{localize 'SF2E_HAZARDER.Tracker.Restore'}}{{else}}{{localize 'SF2E_HAZARDER.Tracker.MarkDestroyed'}}{{/if}}"><i class="fa-solid {{#if solo.disabled}}fa-wrench{{else}}fa-hammer{{/if}}"></i></button>{{/if}}
+      <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-hz-action="undo" data-tooltip="{{localize 'SF2E_HAZARDER.Tracker.Undo'}}" aria-label="{{localize 'SF2E_HAZARDER.Tracker.Undo'}}"><i class="fa-solid fa-rotate-left"></i></button>
+      <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-hz-action="reset" data-tooltip="{{localize 'SF2E_HAZARDER.Tracker.Reset'}}" aria-label="{{localize 'SF2E_HAZARDER.Tracker.Reset'}}"><i class="fa-solid fa-arrows-rotate"></i></button>
+      <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-hz-action="plan" data-tooltip="{{localize 'SF2E_HAZARDER.Tracker.EditPlan'}}" aria-label="{{localize 'SF2E_HAZARDER.Tracker.EditPlan'}}"><i class="fa-solid fa-pen-to-square"></i></button>
+    </footer>
+  {{/if}}
+</article>

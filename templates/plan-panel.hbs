@@ -1,0 +1,129 @@
+<section class="hazarder-plan-body">
+  <datalist id="hazarder-skills">{{#each skills}}<option value="{{slug}}">{{label}}</option>{{/each}}</datalist>
+  {{#if warnings.length}}
+    <div class="hz-banner sf-callout" role="status">
+      <i class="fa-solid fa-triangle-exclamation" inert></i>
+      <div>
+        <strong>{{localize "SF2E_HAZARDER.Plan.Warnings"}}</strong>
+        <ul>{{#each warnings}}<li>{{localize this}}</li>{{/each}}</ul>
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="hz-panel-scroll">
+    <div class="hz-general">
+      <label class="sf-field">
+        <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.ActionsPerTurn"}}</span>
+        <input type="number" class="sf-input" name="actionsPerTurn" value="{{plan.actionsPerTurn}}" min="0" max="{{limits.actions}}" />
+      </label>
+      <label class="sf-field">
+        <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.Reaction"}}</span>
+        <span class="sf-select">
+          <select name="reactionItemId">
+            <option value=""></option>
+            {{#each items}}<option value="{{id}}" {{#if (eq id ../plan.reactionItemId)}}selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+          <i class="fa-solid fa-chevron-down" inert></i>
+        </span>
+      </label>
+    </div>
+
+    {{#if routineItems.length}}
+      <div class="hz-block">
+        <h4 class="hz-block-title sf-label">{{localize "SF2E_HAZARDER.Plan.RoutineItems"}}</h4>
+        <div class="hz-checks">
+          {{#each routineItems}}
+            <label class="sf-check-row"><input type="checkbox" class="sf-check" name="routineItemIds.{{id}}" {{#if checked}}checked{{/if}} /> {{name}}{{#if kindLabel}} <span class="sf-tag">{{localize kindLabel}}</span>{{/if}}</label>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{#each plan.components as |c ci|}}
+      <div class="hz-block">
+        <input type="hidden" name="components.{{ci}}.id" value="{{c.id}}" />
+        <div class="hz-component-head">
+          <input type="text" class="hz-component-name sf-input" placeholder="{{localize 'SF2E_HAZARDER.Plan.Component'}}" name="components.{{ci}}.name" value="{{c.name}}" />
+          {{#if @root.canRemoveComponent}}
+            <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-action="removeComponent" data-component="{{ci}}" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.RemoveComponent'}}" aria-label="{{localize 'SF2E_HAZARDER.Plan.RemoveComponent'}}"><i class="fa-solid fa-trash"></i></button>
+          {{/if}}
+        </div>
+        <div class="hz-general">
+          <label class="sf-field">
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.Count"}}</span>
+            <input type="number" class="sf-input" min="1" max="{{@root.limits.count}}" name="components.{{ci}}.count" value="{{c.count}}" />
+          </label>
+          <label class="sf-field">
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.ActionsEach"}}</span>
+            <input type="number" class="sf-input" min="0" max="{{@root.limits.actions}}" name="components.{{ci}}.actionsEach" value="{{c.actionsEach}}" />
+          </label>
+          <label class="sf-field" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.ActionsPerSuccessHint'}}">
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.ActionsPerSuccess"}}</span>
+            <input type="number" class="sf-input" min="0" max="{{@root.limits.actions}}" name="components.{{ci}}.actionsPerSuccess" value="{{c.actionsPerSuccess}}" />
+          </label>
+          <label class="sf-field" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.SharedSuccessesHint'}}">
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.SharedSuccesses"}}</span>
+            <input type="number" class="sf-input" min="1" max="{{@root.limits.successes}}" name="components.{{ci}}.sharedSuccesses" value="{{c.sharedSuccesses}}" />
+          </label>
+        </div>
+
+        <div class="hz-grid">
+          <div class="hz-grid-head">
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.Skill"}}</span>
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.DC"}}</span>
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.Label"}}</span>
+            <span class="sf-label">{{localize "SF2E_HAZARDER.Plan.MinRank"}}</span>
+            <span class="sf-label" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.SuccessesNeeded'}}"><i class="fa-solid fa-check-double"></i></span>
+            <span class="sf-label" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.GroupHint'}}"><i class="fa-solid fa-shuffle"></i></span>
+            <span class="sf-label" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.EffectHint'}}">{{localize "SF2E_HAZARDER.Plan.Effect"}}</span>
+            <span></span>
+          </div>
+          {{#each c.disables as |d di|}}
+            <div class="hz-grid-row">
+              <input type="hidden" name="components.{{ci}}.disables.{{di}}.id" value="{{d.id}}" />
+              <input type="text" class="sf-input" name="components.{{ci}}.disables.{{di}}.skill" value="{{d.skill}}" title="{{d.skill}}" list="hazarder-skills" autocomplete="off" placeholder="{{localize 'SF2E_HAZARDER.Plan.SkillPlaceholder'}}" />
+              <input type="number" class="sf-input" min="0" max="{{@root.limits.dc}}" name="components.{{ci}}.disables.{{di}}.dc" value="{{d.dc}}" />
+              <input type="text" class="sf-input" name="components.{{ci}}.disables.{{di}}.label" value="{{d.label}}" title="{{d.label}}" />
+              <span class="sf-select">
+                <select name="components.{{ci}}.disables.{{di}}.minRank" aria-label="{{localize 'SF2E_HAZARDER.Plan.MinRank'}}">
+                  {{selectOptions @root.ranks selected=d.minRank valueAttr="value" labelAttr="label" localize=true}}
+                </select>
+                <i class="fa-solid fa-chevron-down" inert></i>
+              </span>
+              <input type="number" class="sf-input" min="1" max="{{@root.limits.successes}}" name="components.{{ci}}.disables.{{di}}.successesNeeded" value="{{d.successesNeeded}}" aria-label="{{localize 'SF2E_HAZARDER.Plan.SuccessesNeeded'}}" />
+              <span class="sf-select">
+                <select name="components.{{ci}}.disables.{{di}}.group" aria-label="{{localize 'SF2E_HAZARDER.Plan.Group'}}">
+                  {{selectOptions @root.groups selected=d.group valueAttr="value" labelAttr="label"}}
+                </select>
+                <i class="fa-solid fa-chevron-down" inert></i>
+              </span>
+              <span class="sf-select">
+                <select name="components.{{ci}}.disables.{{di}}.effect" aria-label="{{localize 'SF2E_HAZARDER.Plan.Effect'}}">
+                  {{selectOptions @root.effects selected=d.effect valueAttr="value" labelAttr="label" localize=true}}
+                </select>
+                <i class="fa-solid fa-chevron-down" inert></i>
+              </span>
+              <button type="button" class="hz-icon-btn sf-btn is-quiet is-icon" data-action="removeDisable" data-component="{{ci}}" data-disable="{{di}}" data-tooltip="{{localize 'SF2E_HAZARDER.Plan.RemoveDisable'}}" aria-label="{{localize 'SF2E_HAZARDER.Plan.RemoveDisable'}}"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          {{/each}}
+          <button type="button" class="hz-add sf-btn is-quiet" data-action="addDisable" data-component="{{ci}}"><i class="fa-solid fa-plus"></i> {{localize "SF2E_HAZARDER.Plan.AddDisable"}}</button>
+        </div>
+
+        {{#each c.counteracts as |ca cai|}}
+        <div class="hz-counteract-row">
+          <span class="sf-label"><i class="fa-solid fa-wand-sparkles"></i> {{localize "SF2E_HAZARDER.Plan.Counteract"}}</span>
+          <input type="text" class="sf-input" placeholder="{{localize 'SF2E_HAZARDER.Plan.CounteractSpell'}}" name="components.{{ci}}.counteracts.{{cai}}.name" value="{{ca.name}}" />
+          <input type="number" class="sf-input" min="0" placeholder="{{localize 'SF2E_HAZARDER.Plan.CounteractRank'}}" name="components.{{ci}}.counteracts.{{cai}}.rank" value="{{ca.rank}}" />
+          <input type="number" class="sf-input" min="0" max="{{@root.limits.dc}}" placeholder="{{localize 'SF2E_HAZARDER.Plan.DC'}}" name="components.{{ci}}.counteracts.{{cai}}.dc" value="{{ca.dc}}" />
+        </div>
+        {{/each}}
+      </div>
+    {{/each}}
+
+    <button type="button" class="hz-add sf-btn is-quiet" data-action="addComponent"><i class="fa-solid fa-plus"></i> {{localize "SF2E_HAZARDER.Plan.AddComponent"}}</button>
+  </div>
+
+  <footer class="sf-foot">
+    <button type="submit" class="sf-btn is-primary"><i class="fa-solid fa-floppy-disk"></i> {{localize "SF2E_HAZARDER.Plan.Save"}}</button>
+  </footer>
+</section>

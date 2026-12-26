@@ -1,0 +1,21 @@
+# Development files that stay on this machine
+plans/
+mockups/
+artifacts/
+.claude/
+CLAUDE.md
+.claudeignore
+.vscode/
+tests/
+coverage/
+.husky/
+.prettierignore
+.prettierrc.json
+eslint.config.mjs
+package.json
+package-lock.json
+babel.config.cjs
+tools/
+.superpowers/
+
+node_modules/

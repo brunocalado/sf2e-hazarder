@@ -1,0 +1,73 @@
+# Unreleased
+
+- [Fixed] An error in the console when a hazard's tracker was posted and moved to the bottom of the chat right after.
+- [Changed] A save in a hazard's routine spends one action, not one for each target, unless the routine gives each action its own target.
+- [Breaking][Changed] The module now requires the SF2e Toolkit module, which carries the look.
+- [Changed] The module's own panels follow the new shared look.
+- [Changed] Dialogs share the look of the other SF2e modules, and their buttons say what they do.
+- [Changed] The plan window shares the look of the other SF2e modules.
+- [Changed] The tracker card shares the look of the other SF2e modules; a hazard's status is a chip with an icon, no longer a colour.
+- [Changed] The turn card, the reaction Strike card and the public turn message share the look of the other SF2e modules. Cards posted by earlier versions stay in the log without their old colours.
+- [Added] SF2e Hazarder, forked from PF2e Hazarder 0.1.10.
+- [Added] Hazards that lose an action for each success lose it, and the plan window has a field for it.
+- [Added] A disable option can hold a hazard off for one round, end it for one creature, or count only within the round, instead of always disabling it. The plan window has a field for it.
+- [Added] A hazard can have more than one counteract.
+- [Breaking][Removed] Pathfinder 2e support.
+- [Breaking][Removed] The PF2e HUD and PF2e Toolbelt integrations.
+- [Fixed] A disable result counts only when it is a real roll of the skill and DC the hazard asks for, by a character of the player who rolled it.
+- [Fixed] Disable options written in plain words after a check, minimum ranks that also name a battle station, checks that do not disable the hazard, and Counter Magic are read from the hazard's text.
+- [Fixed] An area attack spends two of a hazard's actions and does not ask for a target.
+- [Fixed] The API's `startHazard` warns, instead of failing halfway, when it is not the active GM who calls it.
+- [Fixed] Rerolling a disable check while the GM's client is still saving its result no longer logs an error.
+- [Fixed] Twelve published hazards with unusual disable texts, such as Micro Black Hole and Collapsing Structure, are read as written.
+- [Fixed] A failed check no longer disables a hazard, and restoring a completed part clears its successes so it can be disabled again.
+- [Fixed] Lowering the successes a hazard needs to a number already earned disables it.
+- [Fixed] A disabled part of a hazard with several parts can be restored from its button on the tracker.
+- [Fixed] Players no longer read a counteract's DC on the tracker when the system hides DCs from them.
+- [Fixed] Clicking a circle on a part marked destroyed no longer revives it.
+- [Fixed] "Undo last" after marking a whole hazard disabled restores all of its parts at once.
+- [Fixed] Undoing a reset remembers that the hazard's reaction was already posted.
+- [Fixed] Damage dealt while the "is it broken?" question is open is shown on the tracker, and the module then asks about 0 HP.
+- [Fixed] A copied hazard token, or a hazard in a duplicated scene, starts with no progress and gets its own tracker.
+- [Fixed] Adding, removing or re-rolling a combatant during a hazard's turn no longer breaks its turn card: the roll log, the action glyphs and the end-of-turn ability keep working.
+- [Fixed] Clicking Next turn and then Previous turn on a hazard's turn returns to the same turn card, with the actions already spent.
+- [Fixed] The disable trackers and the reaction question appear when the encounter is started by a GM other than the active one.
+- [Fixed] The reaction question is no longer asked twice when the encounter starts while a plan review is still open.
+- [Fixed] Area Fire and Auto-Fire are locked on the turn card when the hazard has fewer than two actions left.
+- [Fixed] A check clicked on a tracker is counted even when the GM is viewing another scene.
+- [Fixed] A double click on a tracker or turn card button rolls once, not twice.
+- [Fixed] A chat message written by a player to look like a hazard card no longer does anything when clicked.
+- [Fixed] Rerolling a check that was posted to chat replaces its result on the same part of the hazard, even when that result had disabled the part.
+- [Fixed] The reset confirmation says that all progress will be cleared, and shows the hazard's reset text even when its plan was never saved.
+- [Fixed] The GM is told when a check is not counted because that part is already disabled, and when a tracker's hazard is no longer on its scene.
+- [Fixed] A GM who clicks a check with the hazard's own token selected no longer rolls as the hazard.
+- [Fixed] A hazard's plan always keeps at least one component, so the hazard can always be marked disabled.
+- [Changed] Plan numbers are limited: up to 20 parts, actions and successes, and a DC from 0 to 100.
+- [Fixed] A disable option with a DC or label but no skill is no longer dropped without warning when the plan is saved.
+- [Fixed] A disable option added to a plan no longer starts with the successes of an option that was deleted before it.
+- [Fixed] Clicking "Edit plan" twice brings the open plan window to the front instead of opening a second one that could overwrite the first.
+- [Fixed] The Hazard Plan button is no longer shown on hazards inside a locked compendium.
+- [Fixed] Boiling Rivers, Ancient Security Measures, Devourer's Temptation and Palliative Dissociation: the checks that only get one creature out of the hazard no longer disable it.
+- [Changed] Pyroclastic Flow, Meteorfall, Ravaging Windstorm, Poison Fog and Simulated Blizzard ask for a plan review, because their checks may only protect one creature.
+- [Changed] When an encounter ends, or a hazard is removed from it, an Active hazard is Armed again and keeps its progress. Only checks clicked on its tracker count after that.
+- [Changed] Outside an encounter, saving a hazard's plan no longer makes the hazard Active.
+- [Fixed] After an encounter, restoring a disabled hazard, undoing a change or rerolling a check no longer makes the hazard Active.
+- [Fixed] Resetting a hazard during an encounter leaves it Active, and its tracker keeps being brought down the chat log.
+- [Fixed] Skill names no longer break in the middle of a word on the tracker, and DCs stay aligned on a disabled hazard.
+- [Changed] Restore has its own icon, turn card titles keep to fewer lines, and amber icons are darker on light cards.
+- [Fixed] A hidden hazard's tracker, turn message and end-of-turn abilities are no longer shown to players, and the API leaves it out for them. The tracker appears for them when you reveal the hazard.
+- [Fixed] Players no longer read a hazard's name on its tracker or turn message when the system hides token names.
+- [Fixed] The reaction of a hazard that is disabled, or whose critical failure was rerolled, is posted only after the GM confirms it.
+- [Changed] Triggering a hazard that already went off and was not reset asks first.
+- [Fixed] A hazard added to an encounter that has not started stays armed until it starts.
+- [Fixed] Hazards triggered by a free action, such as Electric Fence, are offered when they go off.
+- [Changed] After a critical failure, the reaction's target list starts with the character who failed.
+- [Fixed] A hazard broken or destroyed before its tracker was posted now asks whether that disables it.
+- [Added] When a hazard with several parts is broken or destroyed, choose which part is disabled. If its hit points are for each part, they go back to full for the next one.
+- [Fixed] "Remove disabled hazards from combat" works when another encounter is on screen.
+- [Added] Pointing at a hazard under "Apply to hazard…", or getting a question about one, pings its token on the GM's screen.
+- [Added] The tracker and the turn card say when a hazard is held off for a round.
+- [Added] The first time damage reaches an armed hazard, the GM is asked whether it goes off. A new setting turns the question off.
+- [Fixed] Laser Web is read as six sensors, each disabled on its own, and an Acrobatics success only gets one creature past a sensor.
+- [Fixed] Missy Moon Mannequins: three Thievery successes unlock the doors and no longer disable a mannequin.
+- [Added] "Does something else", a new choice for what a success does in the plan window: the successes are counted and never disable the hazard.

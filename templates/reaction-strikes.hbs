@@ -1,0 +1,27 @@
+<article class="sf2e-hazarder sf2e-toolkit sf-card hazarder-card hz-turn hz-reaction-strikes" data-token-uuid="{{tokenUuid}}">
+  <header class="sf-card-head">
+    <span class="sf-card-source">SF2e Hazarder</span>
+    <span class="sf-card-kind">{{localize "SF2E_HAZARDER.Plan.Reaction"}}</span>
+  </header>
+  <div class="sf-card-title hz-header">
+    <div class="sf-card-icon"><i class="fa-solid fa-bolt" inert></i></div>
+    <div><h4 class="hz-header-name">{{title}}</h4></div>
+  </div>
+  <div class="sf-card-body hz-body">
+  {{#each strikes}}
+    <div class="hz-strike">
+      <span class="hz-strike-name">
+        <i class="fa-solid fa-hand-fist"></i> {{name}}
+        <button type="button" class="hz-info-inline sf-btn is-quiet is-icon" data-hz-action="item-info" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}" data-tooltip="{{localize 'SF2E_HAZARDER.Turn.Details'}}" aria-label="{{localize 'SF2E_HAZARDER.Turn.Details'}}"><i class="fa-solid fa-circle-info"></i></button>
+      </span>
+      <div class="hz-strike-buttons">
+        {{#each variants}}<button type="button" class="hz-chip hz-attack sf-btn is-small" data-hz-action="strike" data-item-id="{{../id}}" data-variant="{{index}}" data-token-uuid="{{../../tokenUuid}}">{{label}}</button>{{/each}}
+        {{#if hasDamage}}
+          <button type="button" class="hz-chip hz-damage sf-btn is-small" data-hz-action="strike-damage" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}">{{localize "SF2E_HAZARDER.Turn.Damage"}}</button>
+          <button type="button" class="hz-chip hz-damage sf-btn is-small" data-hz-action="strike-critical" data-item-id="{{id}}" data-token-uuid="{{../tokenUuid}}">{{localize "SF2E_HAZARDER.Turn.Critical"}}</button>
+        {{/if}}
+      </div>
+    </div>
+  {{/each}}
+  </div>
+</article>

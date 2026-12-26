@@ -34,7 +34,8 @@
     "requires": [
       {
         "id": "sf2e-toolkit",
-        "type": "module"
+        "type": "module",
+        "manifest": "https://github.com/brunocalado/sf2e-toolkit/releases/latest/download/module.json"
       }
     ]
   },

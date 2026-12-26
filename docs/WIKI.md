@@ -21,7 +21,7 @@ How to run Starfinder 2e hazards with SF2e Hazarder, from the first fight to fix
 
 ## Install
 
-You need Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.7.2 or later. The SF2e Toolkit module is required as well: it holds the look shared by the SF2e modules.
+You need Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.7.2 or later. The [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module is required as well: it holds the look shared by the SF2e modules.
 
 1. In Foundry's setup screen, open **Add-on Modules** and click **Install Module**.
 2. Paste this manifest link:

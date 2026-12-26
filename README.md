@@ -53,7 +53,7 @@ The [user guide](docs/WIKI.md) explains each card and button, every field of the
 
 ## Installation
 
-It needs Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.7.2 or later. It also requires the SF2e Toolkit module, which holds the look shared by the SF2e modules. Use this manifest link:
+It needs Foundry VTT v14 (build 14.371 or later) and the Starfinder 2e system 1.7.2 or later. It also requires the [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module, which holds the look shared by the SF2e modules. Use this manifest link:
 
 ```
 https://github.com/brunocalado/sf2e-hazarder/releases/latest/download/module.json
@@ -80,12 +80,22 @@ If you find a bug, or a hazard whose text is read wrongly, [open an issue](https
 
 Hazard state lives on the token (`flags.sf2e-hazarder.state`): an `updateToken` hook with that flag changed means the answers above have changed.
 
-## Development
-
-`npm test` runs the tests and `npm run lint` the linter. `npm run hazards` reads every hazard of the installed Starfinder 2e system into `artifacts/hazards.json` (set `FOUNDRY_APP` and `SF2E_PACKS` if they are not in the default folders), and `npm run hazards:report` runs the parser over them and prints totals.
-
 ## License and credits
 
 SF2e Hazarder is a modified fork of [PF2e Hazarder](https://github.com/roi007leaf/pf2e-hazarder) by RoiLeaf, made in December 2026 from version 0.1.10. The original design and most of the code are RoiLeaf's work.
 
-Both modules are licensed under the GNU General Public License version 3 (GPL-3.0). See [LICENSE](LICENSE).
+Both modules are licensed under the GNU General Public License version 3 (GPL-3.0). See [LICENSE](LICENSE). The ORC License and Paizo's Community Use Policy below cover only the Paizo material the module uses: the hazard rules it automates and the Paizo names and terms it mentions. They do not apply to the code.
+
+The module ships no fonts, art or sounds. [docs/ASSETS.md](docs/ASSETS.md) says where what you see comes from.
+
+The hazards themselves are read from the Starfinder 2e system installed in your world. The rules for running them come from the Starfinder books listed here and are used under the ORC License.
+
+ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including [paizo.com/orclicense](https://paizo.com/orclicense), [azoralaw.com/orclicense](https://azoralaw.com/orclicense), and others. All warranties are disclaimed as set forth therein.
+
+*Starfinder GM Core* © 2025 Paizo Inc. Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight.
+
+*Starfinder Tech Core* © 2026 Paizo Inc. Authors: James Abendroth, Alexander Augunas, Kate Baker, James Beck, Vishesh Bhartiya, Harry Bigle, Joseph Blomquist, Tineke Bolleman, Jessica Catalan, Brite Cheney, John Curtin, Alison Cybe, Kim Frandsen, Sasha Laranoa Harving, Dustin Knight, Derry Luttrell, Mahpiya, Randal Meyer, Solomon St. John, Tony Saunders, Abbey Schnell, Sam W Tennyson, Aras Yazgan.
+
+SF2e Hazarder uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Community Use Policy ([paizo.com/licenses/communityuse](https://paizo.com/licenses/communityuse)). We are expressly prohibited from charging you to use or access this content. SF2e Hazarder is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit [paizo.com](https://paizo.com).
+
+To contact the author, open an issue at [github.com/brunocalado/sf2e-hazarder](https://github.com/brunocalado/sf2e-hazarder/issues).

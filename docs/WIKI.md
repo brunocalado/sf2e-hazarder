@@ -56,6 +56,8 @@ Three words come up through this page:
 
 The turn card is whispered to the GMs when the hazard's turn starts. The card from its previous turn is folded. Click a card's header to fold or unfold it. The header also has two buttons: the **i** opens the hazard's sheet, and the screwdriver and wrench bring the disable tracker to the bottom of the chat.
 
+![The laser turret's turn card, with its actions left, stats, routine and Strike buttons](images/turn-card.webp)
+
 ### Actions
 
 The action glyphs at the top are the actions the hazard has this turn. The ones it lost to disabled parts are faded, at the end of the row, and cannot be used.
@@ -96,6 +98,8 @@ Some routines say that the hazard does something at the end of its turn. The tur
 The **Stats** block has the hazard's AC, saves, Hardness, HP, Broken Threshold (BT), immunities, weaknesses and resistances. Inside it, **Details** has the level, traits, Stealth, description, disable text and reset text. The block stays open or closed the way you last left it. Only GMs see it.
 
 ## The disable tracker
+
+![The laser turret's disable tracker, with buttons to roll Computers, Crafting or Thievery against their DCs](images/disable-tracker.webp)
 
 The tracker is a public chat card with one line for each way to disable the hazard. The GM sees:
 
@@ -214,6 +218,8 @@ Successes that last one round are cleared when the hazard's turn ends in an enco
 ## The hazard plan
 
 You only need this section when the module asks you to review a plan, when the tracker does not match the hazard's text, or when you made your own hazard.
+
+![The Hazard Plan window, with the actions per turn, the hazard's component and its three disable options](images/hazard-plan.webp)
 
 There are three ways to open the plan:
 

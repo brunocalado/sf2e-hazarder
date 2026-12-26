@@ -4,6 +4,8 @@ A complex hazard in Starfinder 2e has a turn, a routine, a number of actions, an
 
 SF2e Hazarder keeps count in Foundry VTT. It reads the hazard's routine and disable text, posts a card with the actions the hazard has left when its turn comes, and gives the players a card where they roll the disable checks. Each result is added to the right hazard, and the hazard stops acting when it is disabled.
 
+![A laser turret's turn on a cargo deck, with its card in chat showing three actions left, its stats and its Strike buttons](docs/images/hazard-turn.webp)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
 
 **[Read the user guide](docs/WIKI.md)**
@@ -15,6 +17,8 @@ The module reads the hazard's routine and disable text and turns it into a plan:
 On the hazard's turn, the GM gets a card with its routine, Strikes, abilities, saves and defenses, so the hazard's sheet can stay closed. Using an action spends it, and the buttons lock when there are none left. The hazard has fewer actions as its parts are disabled. A Strike asks for its target, and the card then shows the outcome and a button for the damage.
 
 The players get a disable tracker, a public card in chat where they click a check and roll it. Successes are added up, a critical success counts as two, and a reroll replaces the result it rerolled. A matching check rolled elsewhere counts too, and the GM picks the hazard when more than one fits. Players see the successes they have earned, but not how many are needed. DCs are shown or hidden by the system's own metagame setting.
+
+![The laser turret's disable tracker, with buttons to roll Computers, Crafting or Thievery against their DCs](docs/images/disable-tracker.webp)
 
 Some hazards can only be held off for a round, or ended for one creature at a time. Those successes are shown on the tracker, but they do not disable the hazard.
 

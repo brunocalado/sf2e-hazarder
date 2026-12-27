@@ -1,4 +1,4 @@
-# Unreleased
+# 0.0.1
 
 - [Fixed] An error in the console when a hazard's tracker was posted and moved to the bottom of the chat right after.
 - [Changed] A save in a hazard's routine spends one action, not one for each target, unless the routine gives each action its own target.
